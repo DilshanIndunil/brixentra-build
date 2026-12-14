@@ -1,0 +1,558 @@
+@import "tailwindcss";
+
+:root {
+  --brix-ink: #0e0f11;
+  --brix-blue: #6f8dae;
+  --brix-ice: #dce4ee;
+  --brix-white: #ffffff;
+  --brix-surface: #f3f4f6;
+  --brix-muted: #62666d;
+  --brix-silver: #b9bcc2;
+  --brix-border: #e3e5e8;
+  --brix-scrim: rgba(10, 14, 20, 0.38);
+  /* Exact Framer Motion critically damped spring: type="spring", bounce=0 (u = 9.233413) */
+  --brix-ease: linear(
+    0, 0.0229, 0.0789, 0.1534, 0.2363, 0.3211, 0.4034, 0.4807, 0.5515, 0.6152,
+    0.6717, 0.7214, 0.7645, 0.8018, 0.8337, 0.861, 0.8841, 0.9036, 0.9201, 0.9339,
+    0.9454, 0.9551, 0.9631, 0.9698, 0.9753, 0.9799, 0.9837, 0.9868, 0.9894, 0.9915,
+    0.9932, 0.9946, 0.9958, 0.9968, 0.9975, 0.9982, 0.9987, 0.9991, 0.9995, 0.9998, 1
+  );
+}
+
+@layer base {
+  html {
+    background-color: var(--brix-white);
+    color: var(--brix-ink);
+    font-family: var(--font-inter), "Inter", -apple-system, BlinkMacSystemFont,
+      "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: auto;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--brix-white);
+    color: var(--brix-ink);
+    margin: 0;
+    padding: 0;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: var(--brix-blue);
+    color: var(--brix-white);
+  }
+}
+
+@layer components {
+  /* Container matching Brixentra 1280px–1320px architectural grid */
+  .brix-container {
+    width: 100%;
+    max-width: 1360px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 40px;
+    padding-right: 40px;
+  }
+
+  @media (max-width: 1199.98px) {
+    .brix-container {
+      padding-left: 28px;
+      padding-right: 28px;
+    }
+  }
+
+  @media (max-width: 809.98px) {
+    .brix-container {
+      padding-left: 16px;
+      padding-right: 16px;
+    }
+  }
+
+  /* Outer inset frame for rounded Hero, CTA Banners & Steel-Blue Footer */
+  .brix-frame {
+    width: 100%;
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  @media (min-width: 768px) {
+    .brix-frame {
+      padding-left: 16px;
+      padding-right: 16px;
+    }
+  }
+
+  /* Typography matching exact Framer Inter Display computed metrics */
+  .brix-display {
+    font-family: var(--font-inter), "Inter", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 500;
+  }
+
+  .brix-h1-home {
+    font-size: 132px;
+    line-height: 0.88;
+    letter-spacing: -0.06em;
+    font-weight: 500;
+    text-transform: uppercase;
+  }
+
+  @media (max-width: 1279.98px) {
+    .brix-h1-home {
+      font-size: 96px;
+      line-height: 0.9;
+    }
+  }
+
+  @media (max-width: 809.98px) {
+    .brix-h1-home {
+      font-size: 52px;
+      line-height: 0.94;
+      letter-spacing: -0.05em;
+    }
+  }
+
+  .brix-h2 {
+    font-size: 72px;
+    line-height: 0.95;
+    letter-spacing: -0.05em;
+    font-weight: 500;
+  }
+
+  @media (max-width: 1199.98px) {
+    .brix-h2 {
+      font-size: 52px;
+      line-height: 0.98;
+    }
+  }
+
+  @media (max-width: 809.98px) {
+    .brix-h2 {
+      font-size: 38px;
+      line-height: 1.04;
+      letter-spacing: -0.04em;
+    }
+  }
+
+  .brix-h3 {
+    font-size: 40px;
+    line-height: 1.05;
+    letter-spacing: -0.04em;
+    font-weight: 500;
+  }
+
+  @media (max-width: 809.98px) {
+    .brix-h3 {
+      font-size: 28px;
+      line-height: 1.1;
+    }
+  }
+
+  .brix-h4 {
+    font-size: 24px;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    font-weight: 500;
+  }
+
+  .brix-eyebrow {
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  /* Section Vertical Rhythm */
+  .brix-section {
+    padding-top: 120px;
+    padding-bottom: 120px;
+  }
+
+  @media (max-width: 1199.98px) {
+    .brix-section {
+      padding-top: 96px;
+      padding-bottom: 96px;
+    }
+  }
+
+  @media (max-width: 809.98px) {
+    .brix-section {
+      padding-top: 72px;
+      padding-bottom: 72px;
+    }
+  }
+
+  /* 1. Signature Pill Button (0.45s no-bounce + 6px -> 18px dot expansion) */
+  .brix-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 16px 22px 16px 24px;
+    border-radius: 100px;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    text-decoration: none;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: background-color 0.45s var(--brix-ease),
+      color 0.45s var(--brix-ease), border-color 0.45s var(--brix-ease);
+  }
+
+  .brix-btn-dot {
+    display: inline-block;
+    flex: none;
+    width: 6px;
+    height: 6px;
+    border-radius: 100px;
+    transition: width 0.45s var(--brix-ease),
+      background-color 0.45s var(--brix-ease);
+  }
+
+  .brix-btn:hover .brix-btn-dot,
+  .brix-btn:focus-visible .brix-btn-dot {
+    width: 18px;
+  }
+
+  .brix-btn-dark {
+    background-color: var(--brix-ink);
+    color: var(--brix-white);
+  }
+  .brix-btn-dark .brix-btn-dot {
+    background-color: var(--brix-white);
+  }
+  .brix-btn-dark:hover {
+    background-color: var(--brix-blue);
+  }
+
+  .brix-btn-light {
+    background-color: var(--brix-white);
+    color: var(--brix-ink);
+  }
+  .brix-btn-light .brix-btn-dot {
+    background-color: var(--brix-ink);
+  }
+  .brix-btn-light:hover {
+    background-color: var(--brix-ice);
+  }
+
+  .brix-btn-outline {
+    background-color: transparent;
+    border-color: rgba(14, 15, 17, 0.2);
+    color: var(--brix-ink);
+  }
+  .brix-btn-outline .brix-btn-dot {
+    background-color: var(--brix-ink);
+  }
+  .brix-btn-outline:hover {
+    background-color: var(--brix-ink);
+    border-color: var(--brix-ink);
+    color: var(--brix-white);
+  }
+  .brix-btn-outline:hover .brix-btn-dot {
+    background-color: var(--brix-white);
+  }
+
+  .brix-btn-outline-light {
+    background-color: transparent;
+    border-color: rgba(255, 255, 255, 0.45);
+    color: var(--brix-white);
+  }
+  .brix-btn-outline-light .brix-btn-dot {
+    background-color: var(--brix-white);
+  }
+  .brix-btn-outline-light:hover {
+    background-color: var(--brix-white);
+    border-color: var(--brix-white);
+    color: var(--brix-ink);
+  }
+  .brix-btn-outline-light:hover .brix-btn-dot {
+    background-color: var(--brix-ink);
+  }
+
+  /* 2. Service Card Hover (0.45s: bg #f3f4f6 -> #dce4ee, img scale 1.06, dot 6 -> 18px) */
+  .brix-service-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 16px 16px 24px 16px;
+    border-radius: 24px;
+    background-color: var(--brix-surface);
+    text-decoration: none;
+    transition: background-color 0.45s var(--brix-ease);
+  }
+
+  .brix-service-card:hover {
+    background-color: var(--brix-ice);
+  }
+
+  .brix-service-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1);
+    transition: transform 0.45s var(--brix-ease);
+    will-change: transform;
+  }
+
+  .brix-service-card:hover .brix-service-img {
+    transform: scale(1.06);
+  }
+
+  .brix-service-dot {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 100px;
+    background-color: var(--brix-ink);
+    transition: width 0.45s var(--brix-ease);
+  }
+
+  .brix-service-card:hover .brix-service-dot {
+    width: 18px;
+  }
+
+  /* 3. Project Card Hover (0.45s: image scale 1 -> 1.05) */
+  .brix-project-card {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .brix-project-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1);
+    transition: transform 0.45s var(--brix-ease);
+    will-change: transform;
+  }
+
+  .brix-project-card:hover .brix-project-img {
+    transform: scale(1.05);
+  }
+
+  /* 4. Process Step Card Hover (0.45s: bg #f3f4f6 -> #dce4ee, rule 28px -> 80px) */
+  .brix-process-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+    min-height: 360px;
+    padding: 32px;
+    border-radius: 24px;
+    background-color: var(--brix-surface);
+    transition: background-color 0.45s var(--brix-ease);
+  }
+
+  .brix-process-card:hover {
+    background-color: var(--brix-ice);
+  }
+
+  .brix-process-rule {
+    width: 28px;
+    height: 2px;
+    background-color: var(--brix-ink);
+    transition: width 0.45s var(--brix-ease);
+  }
+
+  .brix-process-card:hover .brix-process-rule {
+    width: 80px;
+  }
+
+  /* 5. Value Card Hover (0.45s: 3 variants + top-right dot 8px -> 28px pill!) */
+  .brix-value-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+    min-height: 280px;
+    padding: 32px;
+    border-radius: 24px;
+    transition: background-color 0.45s var(--brix-ease);
+  }
+
+  .brix-value-default {
+    background-color: var(--brix-white);
+    border: 1px solid var(--brix-border);
+  }
+  .brix-value-default:hover {
+    background-color: var(--brix-surface);
+  }
+
+  .brix-value-filled {
+    background-color: var(--brix-surface);
+  }
+  .brix-value-filled:hover {
+    background-color: var(--brix-ice);
+  }
+
+  .brix-value-dark {
+    background-color: var(--brix-ink);
+    color: var(--brix-white);
+  }
+  .brix-value-dark:hover {
+    background-color: var(--brix-blue);
+  }
+
+  .brix-value-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 100px;
+    background-color: var(--brix-blue);
+    transition: width 0.45s var(--brix-ease),
+      background-color 0.45s var(--brix-ease);
+  }
+
+  .brix-value-card:hover .brix-value-dot {
+    width: 28px;
+  }
+
+  .brix-value-dark:hover .brix-value-dot {
+    background-color: var(--brix-white);
+  }
+
+  /* 6. Why Choose Us List Row Hover (0.45s: padding-left 0 -> 16px, title -> #6f8dae) */
+  .brix-list-row {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr);
+    gap: 16px;
+    align-items: baseline;
+    padding: 28px 0px;
+    border-bottom: 1px solid var(--brix-border);
+    transition: padding-left 0.45s var(--brix-ease);
+  }
+
+  @media (min-width: 1024px) {
+    .brix-list-row {
+      grid-template-columns: 64px minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 32px;
+      align-items: center;
+    }
+  }
+
+  .brix-list-row:hover {
+    padding-left: 16px;
+  }
+
+  .brix-list-title {
+    color: var(--brix-ink);
+    transition: color 0.45s var(--brix-ease);
+  }
+
+  .brix-list-row:hover .brix-list-title {
+    color: var(--brix-blue);
+  }
+
+  /* 7. Blog Card Hover (0.45s: bg #f3f4f6 -> #dce4ee, image scale 1.06) */
+  .brix-blog-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 16px 16px 24px 16px;
+    border-radius: 24px;
+    background-color: var(--brix-surface);
+    text-decoration: none;
+    transition: background-color 0.45s var(--brix-ease);
+  }
+
+  .brix-blog-card:hover {
+    background-color: var(--brix-ice);
+  }
+
+  .brix-blog-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1);
+    transition: transform 0.45s var(--brix-ease);
+    will-change: transform;
+  }
+
+  .brix-blog-card:hover .brix-blog-img {
+    transform: scale(1.06);
+  }
+
+  /* 8. Team Card Hover (0.45s: grayscale(1) -> grayscale(0) + scale 1 -> 1.04) */
+  .brix-team-card {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .brix-team-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(1);
+    transform: scale(1);
+    transition: filter 0.45s var(--brix-ease), transform 0.45s var(--brix-ease);
+    will-change: filter, transform;
+  }
+
+  .brix-team-card:hover .brix-team-img {
+    filter: grayscale(0);
+    transform: scale(1.04);
+  }
+
+  /* Floating Glass Pill Navbar */
+  .brix-nav-pill {
+    background-color: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(18px);
+    border: 1px solid rgba(14, 15, 17, 0.08);
+    box-shadow: 0 8px 32px rgba(14, 15, 17, 0.08);
+  }
+
+  .tnum {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Above-the-Fold Hero Mount Animations (verbatim y:56 -> 0, opacity:0.001 -> 1, 1.0s) */
+@keyframes brix-mount-y56 {
+  0% {
+    opacity: 0.001;
+    transform: translate3d(0, 56px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+[data-mount-reveal="y56"] {
+  animation: brix-mount-y56 1s var(--brix-ease) var(--reveal-delay, 0.1s) both;
+  will-change: opacity, transform;
+}
+
+/* Global Scroll Reveal System (verbatim y:56 -> 0, 1.0s, threshold: 0.15) */
+[data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 56px, 0);
+  transition: opacity 1s var(--brix-ease) var(--reveal-delay, 0s),
+    transform 1s var(--brix-ease) var(--reveal-delay, 0s);
+  will-change: opacity, transform;
+}
+
+[data-reveal][data-revealed="true"] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal],
+  [data-mount-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    animation: none !important;
+  }
+}
